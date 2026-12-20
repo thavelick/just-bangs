@@ -4,7 +4,6 @@ from urllib.parse import quote_plus, unquote_plus
 import json
 import http.server
 import os
-import socketserver
 
 DEFAULT_BANG = os.environ.get("JUST_BANGS_DEFAULT_BANG", None)
 PORT = int(os.environ.get("JUST_BANGS_PORT", 8484))
@@ -123,6 +122,6 @@ class JustBangsHandler(http.server.BaseHTTPRequestHandler):
         self.wfile.write(text)
 
 
-with socketserver.TCPServer(("", PORT), JustBangsHandler) as httpd:
+with http.server.HTTPServer(("", PORT), JustBangsHandler) as httpd:
     print("serving at port", PORT)
     httpd.serve_forever()
